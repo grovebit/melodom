@@ -2,6 +2,31 @@
 
 What changed in each Melodom release, newest first. Each release's downloads and checksums are on its page under Releases.
 
+## 0.19.0 (2026-12-04)
+
+- **Changes to habits:**
+  - The pan law is now each session's Pan Depth in **Setup › Session** (Pro Tools' −2.5, −3, −4.5 or −6 dB, or 0 dB), not a fixed −3 dB. Sessions open at −3 dB as before. Each depth now follows Pro Tools' own law exactly; at −3 dB the centre moves by 0.01 dB.
+  - The Import Report window opens by itself only when something was lost. Lines for things that came over differently are listed apart from those that were left out.
+  - Sessions saved by 0.19.0 don't open in earlier versions of Melodom.
+- **REAPER projects open:** open a `.rpp` file from Open Session, by dropping it, from the Dock or from the Workspace, or bring parts of it in with Import Session Data. Items, takes, fades, MIDI, routing, groups, VCAs, automation, frozen tracks and video items come in. Plug-ins come with their saved settings, and items at another speed play through Elastic Audio. Projects play as REAPER renders them, pan modes and play speed included.
+- **Logic Pro projects open:** `.logicx` projects open the same way. They bring their audio regions, MIDI (Step Sequencer patterns and Drum Machine Designer kits included), take folders and track alternatives as playlists, and the mixer with its sends and automation. Audio Units come with Logic's saved settings, and Folder Stacks come in as VCA Masters.
+- **More of a Pro Tools session comes over:**
+  - MIDI, meter changes, memory locations, the Session Setup Pan Depth, and plug-in automation.
+  - Plug-in settings for Waves, UADx and older UAD, FabFilter, Valhalla, SoundID and any JUCE plug-in. Pro Tools' own Dyn3, EQ3 (its slopes and the 1-Band low-pass), D-Verb and Mod Delay III come in as Melodom's, and Click II and Signal Generator too.
+  - Aux inputs in older sessions, and files kept in a second folder. Clips Pro Tools plays that some sessions missed, such as kick hits, now come in.
+- **Plug-ins you don't have stay put:** sessions from Pro Tools, REAPER and Logic keep a plug-in that isn't installed on its insert, by name and with its settings. A plug-in of the same name in another format comes in at its defaults instead.
+- **Import Report in two parts:** what was left out, and what came over differently, each line saying what it means for playback.
+- **Separate Stems (with Logic Pro):** Clip › Separate Stems… splits audio clips into vocals, drums, bass, guitar, piano and other, or vocals and instrumental, with Logic Pro's Stem Splitter. The stems go on new tracks under the clip, which is muted, and one Undo takes it all back. It needs Logic Pro installed and is an add-on in Setup › Add-ons.
+- **Mixer additions:** each insert has a wet/dry control and automation lanes for its bypass and wet. A built-in Pan plug-in offers balance or stereo pan with width. Stereo tracks can pan as dual pans, as a balance or as a pan with width, each with its own pan law (Setup › Add-ons: Insert Wet/Dry, and Pan Modes and Track Pan Laws).
+- **Pro Tools' keys:** for zoom, the Clip List, Memory Locations, Preferences, the Fades dialog, windows and menus, Edit, View and Clip Gain commands, and the arrow keys on picked MIDI notes. New commands that came with them: Fade to Start, Fade to End, Trim to File Boundaries, Cut and Clear Clip Gain, and Cut and Clear with automation.
+- **Smaller changes:** with Snap to Grid on, the Edit window, automation lanes, Tempo editor and MIDI Editor show the grid lines. The MIDI Editor keeps its zoom as the selection moves between clips. Import Session Data reads a session in the background.
+- **Fixes:**
+  - **Crashes and freezes:** no crash when a file panel is resized or swiped. Command+S no longer stalls the window.
+  - **Plug-ins:** an insert whose plug-in fails to load plays dry instead of silent. Plug-ins missed on a slow first scan are found on the next one.
+  - **Audio and undo:** a streamed file that fails to read is read again once its drive is back. Undo keeps within a memory budget. Duplicate replaces the automation it lands on.
+  - **Sessions:** sessions holding unreadable numbers open.
+- **For agents and `melodom-cli`:** `clip.separate_stems`, `edit.fade_to_start`, `edit.fade_to_end`, `edit.trim_to_file_boundaries`, `edit.cut_clip_gain`, `edit.clear_clip_gain`, `edit.cut_with_automation`, `edit.clear_with_automation` and `track.delete`. `.rpp` and `.logicx` projects open like sessions.
+
 ## 0.18.0 (2026-11-28)
 
 - **Changes to habits:**
