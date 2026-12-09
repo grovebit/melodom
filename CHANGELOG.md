@@ -2,6 +2,34 @@
 
 What changed in each Melodom release, newest first. Each release's downloads and checksums are on its page under Releases.
 
+## 0.20.0 (2026-12-09)
+
+- **Changes to habits:**
+  - A mono track routed to a mono bus or output plays at unity, with no pan law, as in Pro Tools: 3 dB louder than before.
+  - Command-O and File › Open Session show the Open panel straight away.
+  - Only one Melodom runs at a time: opening it again brings the running one forward.
+  - Bypassing an insert or changing its wet/dry fades over 64 samples instead of clicking, unlike Pro Tools.
+  - As in Pro Tools, trimming a selected clip's edge takes the selection with it, Loop Playback with pre-roll starts at the pre-roll point, and a punch-in with pre-roll plays a record-enabled track's audio up to the punch-in and after the punch-out.
+- **Sessions go to REAPER:** File › Export › Session as REAPER Project writes the tracks and folders, sends, clips with their fades, gain, speed and pitch, the mixer and its automation, groups and VCA Masters, markers, tempo and meter, MIDI, playlists as fixed lanes, and video. Audio Units, VST3 and CLAP plug-ins go with their settings, and frozen tracks as their renders. An Export Report lists anything left out.
+- **Five new add-ons,** each on until you turn it off in Setup › Add-ons:
+  - **Track Buttons** put Freeze, Hide, Pin, Spacer, Playlists and Lock Height keys in a column beside the track headers. **Notes** (Window › Notes) shows the session's, every track's and every marker's comments in one place.
+  - **Color Studio** (Window › Color Studio) colours tracks, clips or markers with gradients, colour wheels, random colours and palettes of your own.
+  - **Folder Frames** frame each open folder in its colour; drag a frame's grip to take tracks in or let them out. **Routing Cables** show the selected track's output, sends and receives as cables in a Routing column; drag a socket onto a track to send there.
+- **Recording:** QuickPunch can crossfade its punches (the QuickPunch Crossfade Length preference). The Expanded Transport's Fade-in fades playback in each time it starts or jumps. Preserve Fades when Editing can be turned off in Preferences › Editing.
+- **MIDI:**
+  - File › Import › MIDI asks Pro Tools' MIDI Import Options: Instrument or MIDI tracks, where the file lands, and whether its tempo map and key signatures come too. MIDI files dragged from the Finder or the Workspace land on tracks.
+  - The MIDI Editor follows playback (Scrolling, in its Window menu) and has Display Options for pitch labels, velocity on notes and flats. The keypad's nudge keys move, transpose and trim picked notes.
+  - SysEx in imported MIDI files is kept through edits, saves and MIDI export. MIDI pasted where the tempo differs keeps its bars and beats.
+- **Tempo and bars:** Tap Tempo works as in Pro Tools: press T in the highlighted tempo field, or tap a MIDI key with Use MIDI to Tap Tempo. Event › Renumber Bars numbers the bars from one you pick, while the music stays where it is.
+- **Export Clips as Files** opens the Export Selected dialog, from Shift-Command-K, the Clip List menu or a clip's right-click menu.
+- **Audio devices:** Window › System Usage counts underruns, late buffers, the peak load and dropped MIDI messages. The status line says when a MIDI input disconnects and comes back, and Play and Record wait for Reconnect Audio Device while the output is stalled. A device that timed out changing its sample rate gets a second try.
+- **Smaller changes:** track header meters show a bar per channel. Dragging a track or a Mix strip to the window's edge scrolls. Thai, Hebrew, Arabic and Japanese names draw in the system's fonts. A fader moved by hand glides instead of stepping. Bounce reports the levels of the file it writes.
+- **Fixes:**
+  - **Recording:** Stop no longer holds up the window while takes are written. Record Online started right after a pass no longer misplaces or drops its takes. Loop recording keeps every pass, not only the first 1,000.
+  - **Memory and files:** REAPER imports and Separate Stems no longer hold gigabytes at once, and sessions with large SysEx save several times smaller. A failed autosave cleans up after itself, and exports, presets and MIDI files are written whole before they replace a file.
+  - **Plug-ins and video:** bounces let plug-ins settle their latency first, and a CLAP plug-in whose latency changes during playback is compensated again. A session whose movie file is gone opens with the video offline.
+- **For agents and `melodom-cli`:** `file.export_reaper`, `color.set`, `color.clear`, `color.adjust`, `color.gradient`, `color.recolor_tracks`, `routing.connect`, `track.folder_extent`, `track.height_in_folder`, `track.lane_solo`, `track.lanes_unhide`, `track.lock_height` and `track.spacer`; `event.renumber_bars` now works. `session.open` and `session.new` keep unsaved changes unless given `replace: true`, and `session.close` unless given `discard: true`. MCP tools carry titles and read-only and destructive hints.
+
 ## 0.19.0 (2026-12-04)
 
 - **Changes to habits:**
